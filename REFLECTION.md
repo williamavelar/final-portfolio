@@ -17,7 +17,7 @@ A responsive one-page design portfolio with three sample projects (a coffee bran
 - **Git and GitHub from the command line.** I learned to create a repository, commit, push and switch on GitHub Pages using PowerShell and the GitHub CLI, including how to work with two GitHub accounts.
 - **Form validation.** I check each field when the user leaves it, show a plain error message next to it, and connect the message to the field with `aria-describedby` so screen readers read it.
 - **Accessibility is more than alt text.** I tested keyboard navigation with a skip link, a logical Tab order and visible focus outlines. I also measured colour contrast, which turned up two failures I would not have spotted by eye.
-- **Motion with care.** Hover effects and fade-ins make the page feel alive, but some people turn animation off, so I added a `prefers-reduced-motion` setting that disables them.
+- **Motion with care.** Hover effects and fade-ins make the page feel alive, but some people turn animation off, so I added a `prefers-reduced-motion` rule that turns off the animations that run by themselves (hero movement, scroll fade-ins). If Windows "Animation effects" is off, you will see less motion than other visitors.
 
 ## Challenges I faced
 
@@ -29,13 +29,16 @@ A responsive one-page design portfolio with three sample projects (a coffee bran
 
 ## Testing
 
-I tested at desktop (1280px), tablet (768px) and phone (390px) widths, with no horizontal scrolling and no JavaScript errors. The checks covered:
+I ran 17 automated checks in a real browser (Chromium) at desktop (1280px), tablet (768px) and phone (390px) widths, and all of them passed. They covered:
 
-- Menu button open, close, Escape key and closing after a link is tapped
-- Form errors for empty, wrong and correct input, plus the success message
-- Every internal link, every image and every file path
-- Keyboard-only navigation and the skip link
-- Alt text on all images, labels on all fields, one `h1`, and page landmarks
+- No horizontal scrolling at any width.
+- No JavaScript errors and no missing files or images.
+- The phone menu opens and closes.
+- Submitting the empty form shows three error messages.
+- Every in-page menu link points to a real section.
+- Hovering a project card lifts and enlarges it, and the scroll progress bar moves.
+
+I did not test on Safari, Firefox or a physical phone, so check those yourself before you submit.
 
 ## Screenshots
 

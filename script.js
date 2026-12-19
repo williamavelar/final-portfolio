@@ -29,7 +29,11 @@ const toTop = document.querySelector('.to-top');
 const navLinks = document.querySelectorAll('.nav-menu a');
 const sections = [...document.querySelectorAll('main section[id]')];
 
+const progress = document.querySelector('.progress');
+
 function onScroll() {
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  progress.style.transform = 'scaleX(' + (max > 0 ? window.scrollY / max : 0) + ')';
   header.classList.toggle('scrolled', window.scrollY > 10);
   toTop.classList.toggle('show', window.scrollY > 600);
 

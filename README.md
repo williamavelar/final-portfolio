@@ -9,7 +9,7 @@ The site shows three design projects (brand identity, mobile app UI/UX, poster s
 
 ## Features
 - Responsive layout with a mobile menu
-- Smooth scrolling, hover effects and fade-in transitions (switched off for visitors who prefer reduced motion)
+- Smooth scrolling, hover effects and fade-in transitions (self-running motion is turned off for visitors who prefer reduced motion)
 - Contact form with live validation, clear error messages and a success state
 - Active menu link, header shadow and back-to-top button
 - Accessibility: semantic HTML, alt text on every image, labelled form fields, skip link, keyboard focus styles, ARIA live messages, WCAG AA colour contrast
@@ -43,3 +43,6 @@ Checked at 1280px, 768px and 390px wide: no horizontal scrolling, no JavaScript 
 
 ## Notes
 The projects are sample designs. The contact form opens the visitor's email app, because GitHub Pages has no server to receive messages.
+
+## Seeing the effects
+Hover a project card (it lifts, tilts up, glows and zooms), hover buttons (colour sweep), scroll (progress bar, staggered fade-ins), and submit the empty form (fields shake). If nothing moves, turn on Windows Settings > Accessibility > Visual effects > Animation effects, then reload.
