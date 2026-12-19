@@ -1,6 +1,6 @@
 :root{
   --navy:#18203F; --purple:#583C96; --orange:#E65A46; --teal:#14787F; --bg:#F7F5FA; --white:#fff; --text:#232339;
-  --radius:14px; --shadow:0 6px 24px rgba(24,32,63,.10);
+  --orange-btn:#C9402B; --error:#B3261E; --ok:#1B6B3A; --radius:14px; --shadow:0 6px 24px rgba(24,32,63,.10);
 }
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -31,8 +31,8 @@ a{color:var(--purple)}
 .eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:.85rem;color:#ffd2c9;margin:0 0 .8rem}
 .lead{font-size:1.2rem;margin:0 0 1.8rem;max-width:34ch}
 .hero-img img{border-radius:var(--radius);box-shadow:0 12px 40px rgba(0,0,0,.35)}
-.btn{display:inline-block;background:var(--orange);color:#fff;border:0;padding:.85rem 1.7rem;border-radius:999px;font:600 1rem Poppins,sans-serif;text-decoration:none;cursor:pointer}
-.btn:hover{background:#cf4a37}
+.btn{display:inline-block;background:var(--orange-btn);color:#fff;border:0;padding:.85rem 1.7rem;border-radius:999px;font:600 1rem Poppins,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:#A93522}
 
 /* sections */
 .section{padding:5rem 0}
@@ -54,7 +54,7 @@ a{color:var(--purple)}
 .contact{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
 .links{padding-left:1.1rem}
 form label{display:block;font-weight:500;margin:1rem 0 .3rem}
-form input,form textarea{width:100%;padding:.75rem .9rem;border:1.5px solid #c9c5d6;border-radius:10px;font:inherit}
+form input,form textarea{width:100%;padding:.75rem .9rem;border:1.5px solid #8a869a;border-radius:10px;font:inherit}
 form input:focus,form textarea:focus{border-color:var(--purple)}
 form .btn{margin-top:1.2rem}
 #form-status{margin:.8rem 0 0;font-weight:500}
@@ -71,4 +71,57 @@ form .btn{margin-top:1.2rem}
   .nav-menu{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;gap:0;padding:.5rem 1.25rem 1rem;border-bottom:1px solid #e6e3ee}
   .nav-menu.open{display:flex}
   .nav-menu a{display:block;padding:.7rem 0}
+}
+
+/* ---------- Assignment 3: interaction and polish ---------- */
+
+/* transitions */
+.btn{transition:background .25s ease,transform .2s ease,box-shadow .25s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(24,32,63,.25)}
+.btn:active{transform:translateY(0)}
+.nav-menu a{transition:color .2s ease,border-color .2s ease}
+.nav-menu a.active{border-color:var(--orange);color:var(--purple)}
+.card{transition:transform .3s ease,box-shadow .3s ease}
+.card img{transition:transform .5s ease}
+.card:hover{transform:translateY(-6px);box-shadow:0 14px 34px rgba(24,32,63,.18)}
+.card:hover img{transform:scale(1.04)}
+.card picture{display:block;overflow:hidden}
+.links a,.site-footer a{transition:color .2s ease}
+.links a:hover{color:var(--orange-btn)}
+.hero-img img{transition:transform .5s ease}
+.hero-img:hover img{transform:scale(1.02)}
+.site-header{transition:box-shadow .3s ease}
+.site-header.scrolled{box-shadow:0 4px 18px rgba(24,32,63,.10)}
+.nav-toggle span{transition:transform .25s ease,opacity .2s ease}
+.nav-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+.nav-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* scroll reveal (only active when JavaScript adds .js to the page) */
+.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.visible{opacity:1;transform:none}
+
+/* anchor targets stay below the sticky header */
+section[id]{scroll-margin-top:70px}
+
+/* form validation */
+.field-error{display:block;min-height:1.3em;margin:.3rem 0 0;font-size:.9rem;color:var(--error)}
+input[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:var(--error);background:#fff7f6}
+input.valid,textarea.valid{border-color:var(--ok)}
+form input,form textarea{transition:border-color .2s ease,background .2s ease}
+#form-status.success{color:var(--ok)}
+#form-status.error{color:var(--error)}
+.char-count{font-size:.85rem;color:#555;text-align:right;margin:.2rem 0 0}
+
+/* back to top */
+.to-top{position:fixed;right:1.2rem;bottom:1.2rem;width:46px;height:46px;border:0;border-radius:50%;background:var(--navy);color:#fff;font-size:1.3rem;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .3s ease,transform .3s ease,visibility .3s}
+.to-top.show{opacity:1;visibility:visible;transform:none}
+.to-top:hover{background:var(--purple)}
+
+/* respect people who turn motion off */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:.01ms !important;animation-duration:.01ms !important}
+  .js .reveal{opacity:1;transform:none}
+  .card:hover,.btn:hover,.card:hover img,.hero-img:hover img{transform:none}
 }

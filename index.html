@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <script>document.documentElement.classList.add("js");</script>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
@@ -45,7 +46,7 @@
     </section>
 
     <section id="work" class="section">
-      <div class="container">
+      <div class="container reveal">
         <h2>Selected Work</h2>
         <p class="section-intro">A few projects I'm proud of.</p>
         <div class="grid">
@@ -90,7 +91,7 @@
     </section>
 
     <section id="about" class="section alt">
-      <div class="container about">
+      <div class="container about reveal">
         <picture>
           <source srcset="assets/images/about-portrait.webp" type="image/webp">
           <img src="assets/images/about-portrait.jpg" alt="Illustrated portrait of William Avelar" width="800" height="1000" loading="lazy">
@@ -112,7 +113,7 @@
     </section>
 
     <section id="contact" class="section">
-      <div class="container contact">
+      <div class="container contact reveal">
         <div>
           <h2>Let's work together</h2>
           <p>Have a project in mind or just want to say hello? Send me a message and I'll reply within two working days.</p>
@@ -122,13 +123,20 @@
             <li><a href="https://linkedin.com/in/williamavelar" target="_blank" rel="noopener">LinkedIn</a></li>
           </ul>
         </div>
-        <form id="contact-form" action="mailto:william.avelar@example.com" method="post" enctype="text/plain" novalidate>
+        <form id="contact-form" novalidate>
           <label for="name">Name</label>
-          <input type="text" id="name" name="name" required autocomplete="name">
+          <input type="text" id="name" name="name" required autocomplete="name" aria-describedby="name-error">
+          <span class="field-error" id="name-error"></span>
+
           <label for="email">Email</label>
-          <input type="email" id="email" name="email" required autocomplete="email">
+          <input type="email" id="email" name="email" required autocomplete="email" aria-describedby="email-error">
+          <span class="field-error" id="email-error"></span>
+
           <label for="message">Message</label>
-          <textarea id="message" name="message" rows="5" required minlength="10"></textarea>
+          <textarea id="message" name="message" rows="5" required minlength="10" aria-describedby="message-error message-count"></textarea>
+          <span class="field-error" id="message-error"></span>
+          <p class="char-count" id="message-count">0 / 10 characters minimum</p>
+
           <button type="submit" class="btn">Send message</button>
           <p id="form-status" role="status" aria-live="polite"></p>
         </form>
@@ -141,6 +149,8 @@
       <p>&copy; 2026 William Avelar. Built with HTML, CSS and JavaScript.</p>
     </div>
   </footer>
+
+  <button type="button" class="to-top" aria-label="Back to top">&uarr;</button>
 
   <script src="script.js"></script>
 </body>
